@@ -124,14 +124,13 @@ div.container {
     margin: 0 auto; /* centruje kontener */
 }
 div.karty-produktow {
-    display: flex;
-    flex-wrap: wrap; /* pozwala kartom zawijać się w przypadku braku miejsca */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* tworzy kolumny o minimalnej szerokości 200px i maksymalnej 1fr */
     gap: var(--odstep-maly); /* dodaje odstęp między kartami */
 }
 article.karta {
     border: 1px solid var(--kolor-obramowanie); /* dodaje obramowanie */
-    flex: 1 0 200px; /* karta może rosnąć, nie moze się kurczyć i ma minimalną szerokość 200px */
-    max-width: 300px; /* ustawia maksymalną szerokość karty */
+
     padding: var(--odstep-maly); /* dodaje wewnętrzny odstęp */
     border-radius: 5px; /* zaokrągla rogi karty */
     margin-bottom: var(--odstep-sredni); /* dodaje dolny odstęp */
