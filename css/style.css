@@ -127,9 +127,10 @@ div.container {
     display: grid;
     /* deklarujemy sobie co jest gdzie względem czego (kolejność) */
     grid-template-areas: 
-        "naglowek"
-        "tresc"
-        "stopka";
+        "naglowek naglowek"
+        "panelBoczny tresc"
+        "stopka stopka"; /* musi być tyle samo elementów w każdym wierszu grid-template-areas */
+    grid-template-columns: 300px 1fr; /* deklarujemy szerokości kolumn */
     /* deklarujemy wysokości wierszy */
     grid-template-rows: auto 1fr auto;
     min-height: 100vh; /* ustawia minimalną wysokość kontenera na wysokość widoku */
@@ -138,6 +139,7 @@ div.container {
 header {grid-area: naglowek;}
 main {grid-area: tresc;}
 footer {grid-area: stopka;}
+aside {grid-area: panelBoczny; background-color: var(--kolor-tlo);}
 
 div.karty-produktow {
     display: grid;
