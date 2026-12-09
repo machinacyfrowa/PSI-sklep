@@ -122,7 +122,23 @@ a {
 div.container {
     max-width: 1100px;
     margin: 0 auto; /* centruje kontener */
+    /* jawna deklaracja pozycji elementów przez template-areas */
+    /* domyslnie samo idzie gora dol ale ustawiamy grid */
+    display: grid;
+    /* deklarujemy sobie co jest gdzie względem czego (kolejność) */
+    grid-template-areas: 
+        "naglowek"
+        "tresc"
+        "stopka";
+    /* deklarujemy wysokości wierszy */
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh; /* ustawia minimalną wysokość kontenera na wysokość widoku */
 }
+/* "podpisujemy - który element ma jaką nazwę w grid-template-areas" */
+header {grid-area: naglowek;}
+main {grid-area: tresc;}
+footer {grid-area: stopka;}
+
 div.karty-produktow {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* tworzy kolumny o minimalnej szerokości 200px i maksymalnej 1fr */
