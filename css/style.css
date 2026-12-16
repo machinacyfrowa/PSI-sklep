@@ -120,21 +120,37 @@ a {
     color: var(--kolor-tekst); /* ustawia kolor linków na czarny */
 }
 div.container {
-    max-width: 1100px;
-    margin: 0 auto; /* centruje kontener */
-    /* jawna deklaracja pozycji elementów przez template-areas */
+    /* max-width na telefonie nie jest potrzebne */
+    margin:0; /* usuwa domyślny margines */
     /* domyslnie samo idzie gora dol ale ustawiamy grid */
     display: grid;
-    /* deklarujemy sobie co jest gdzie względem czego (kolejność) */
+    /*deklaracja pozycji dla mobile first - wszystko w jednej kolumnie */
     grid-template-areas: 
-        "naglowek naglowek"
-        "panelBoczny tresc"
-        "stopka stopka"; /* musi być tyle samo elementów w każdym wierszu grid-template-areas */
-    grid-template-columns: 300px 1fr; /* deklarujemy szerokości kolumn */
-    /* deklarujemy wysokości wierszy */
-    grid-template-rows: auto 1fr auto;
+        "naglowek"
+        "tresc"
+        "panelBoczny"
+        "stopka";
+    grid-template-columns: 1fr; /* jedna kolumna na mobile */
+    grid-template-rows: auto 1fr auto auto; /* deklarujemy wysokości wierszy dla mobile */
     min-height: 100vh; /* ustawia minimalną wysokość kontenera na wysokość widoku */
 }
+@media (min-width: 900px) { /* jeśli zgłasza conajmniej 900px szerokości ekranu */
+    div.container {
+        max-width: 1100px;
+        margin: 0 auto; /* centruje kontener */
+        /* jawna deklaracja pozycji elementów przez template-areas */
+        /* display: grid i tak obowiązuje bo zaciągamy go z ogólnego stylu */
+        /* deklarujemy sobie co jest gdzie względem czego (kolejność) */
+        grid-template-areas: 
+            "naglowek naglowek"
+            "panelBoczny tresc"
+            "stopka stopka"; /* musi być tyle samo elementów w każdym wierszu grid-template-areas */
+        grid-template-columns: 300px 1fr; /* deklarujemy szerokości kolumn */
+        /* deklarujemy wysokości wierszy */
+        grid-template-rows: auto 1fr auto;
+        /* minimalną wysokość kontenera mamy w bazowym stylu */
+    }
+} /* koniec media query dla min-width: 900px */
 /* "podpisujemy - który element ma jaką nazwę w grid-template-areas" */
 header {grid-area: naglowek;}
 main {grid-area: tresc;}
@@ -143,8 +159,19 @@ aside {grid-area: panelBoczny; background-color: var(--kolor-tlo);}
 
 div.karty-produktow {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* tworzy kolumny o minimalnej szerokości 200px i maksymalnej 1fr */
+    grid-template-columns: 1fr; /* mobile first */
+    /*grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); *//* tworzy kolumny o minimalnej szerokości 200px i maksymalnej 1fr */
     gap: var(--odstep-maly); /* dodaje odstęp między kartami */
+}
+@media (min-width: 600px) { /*jeśli zgłasza conajmniej 600px szerokości ekranu */
+    div.karty-produktow {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (min-width: 900px) { /* jeśli zgłasza conajmniej 900px szerokości ekranu */
+    div.karty-produktow {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
 }
 article.karta {
     border: 1px solid var(--kolor-obramowanie); /* dodaje obramowanie */
